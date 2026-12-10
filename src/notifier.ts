@@ -16,11 +16,18 @@ logToPublicLog(
 
 export async function send(message: string) {
   if (message.length > 4096) {
-    send(`Next message is too long (${message.length} characters), truncating`);
+    await send(
+      `Next message is too long (${message.length} characters), truncating`,
+    );
     return send(message.slice(0, 4096));
   }
   logger(message);
-  return await bot?.telegram.sendMessage(TELEGRAM_CHAT_ID, message);
+  try {
+    return await bot?.telegram.sendMessage(TELEGRAM_CHAT_ID, message);
+  } catch {
+    // Transport errors can include the Telegram URL with the bot token.
+    console.warn("Failed to send Telegram message");
+  }
 }
 
 export async function sendPhoto(photoPath: string, caption: string) {
@@ -40,31 +47,27 @@ export async function editMessage(
   message: number | undefined,
   newText: string,
 ) {
-  if (message !== undefined) {
-    try {
-      /**
-       * Telegram has limit on the number of messages per second.
-       * To avoid getting 429 errors, we wait a bit before sending the edit request.
-       * According to the docs, the limit is 30 messages per second so we should be safe with 250ms.
-       */
-      await new Promise((resolve) => setTimeout(resolve, 250));
-      await bot?.telegram.editMessageText(
-        TELEGRAM_CHAT_ID,
-        message,
-        undefined,
-        newText,
-      );
-    } catch (e) {
-      if (canIgnoreTelegramError(e)) {
-        logger(`Ignoring error`, e);
-      } else {
-        throw e;
-      }
+  if (message === undefined) {
+    return;
+  }
+
+  // Give Telegram a short delay before sending each progress edit.
+  await new Promise((resolve) => setTimeout(resolve, 250));
+  try {
+    await bot?.telegram.editMessageText(
+      TELEGRAM_CHAT_ID,
+      message,
+      undefined,
+      newText,
+    );
+  } catch (e) {
+    if (!canIgnoreTelegramError(e)) {
+      console.warn("Failed to edit Telegram message");
     }
   }
 }
 
-function canIgnoreTelegramError(e: Error) {
+function canIgnoreTelegramError(e: unknown) {
   return (
     e instanceof TelegramError &&
     e.response.description.startsWith("Bad Request: message is not modified")
