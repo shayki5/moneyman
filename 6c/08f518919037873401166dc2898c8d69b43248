@@ -1,0 +1,28 @@
+src/notifier.test.ts
+  s_21a79956e4138f::t_153c8a574ceec0 1-7,9-21,24-42
+  s_21a79956e4138f::t_9e7e82b0faa108 22-23
+  s_21a79956e4138f::t_d4ad7c62ad2e5c 8
+src/notifier.ts
+  s_21a79956e4138f::t_2363040c34f908 19-21,25-30,50-65,70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6c08f518919037873401166dc2898c8d69b43248",
+  "prompts": {},
+  "humans": {
+    "h_75d26f28339534": {
+      "author": "Shayki Abramczyk <shayki5@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_21a79956e4138f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26182-fa8a-7310-b69c-ac531705012d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Shayki Abramczyk <shayki5@gmail.com>"
+    }
+  }
+}
