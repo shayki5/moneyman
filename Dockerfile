@@ -1,4 +1,4 @@
-FROM ghcr.io/canardconfit/puppeteer-docker
+FROM ghcr.io/puppeteer/puppeteer
 
 WORKDIR /app
 
