@@ -1,0 +1,37 @@
+Dockerfile
+  h_75d26f28339534 1
+  s_21a79956e4138f::t_7719e96a9add1c 3-9,12
+  s_21a79956e4138f::t_1077a0aa47323b 2
+.github/workflows/scrape.yml
+  s_ec82a8b6a2f318::t_3749f6c9a56623 40,44,139-160,162-166
+  s_ec82a8b6a2f318::t_18ffd0d620d4cb 62,161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "586db46660169be7d351cd0ba02653cb13e42f05",
+  "prompts": {},
+  "humans": {
+    "h_75d26f28339534": {
+      "author": "Shayki Abramczyk <shayki5@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_21a79956e4138f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26182-fa8a-7310-b69c-ac531705012d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Shayki Abramczyk <shayki5@gmail.com>"
+    },
+    "s_ec82a8b6a2f318": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2616f-9716-7070-980e-8d8a08dbb125",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Shayki Abramczyk <shayki5@gmail.com>"
+    }
+  }
+}
