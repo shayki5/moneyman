@@ -1,0 +1,26 @@
+.github/workflows/scrape_2.yml
+  s_ec82a8b6a2f318::t_3749f6c9a56623 40,44,139-160,162-166
+  h_75d26f28339534 1-39,41-43,45-61,63-138,167-177
+  s_ec82a8b6a2f318::t_18ffd0d620d4cb 62,161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "861ef5f3d6056f1f57d42083d17fe3ab5c3b8125",
+  "prompts": {},
+  "humans": {
+    "h_75d26f28339534": {
+      "author": "Shayki Abramczyk <shayki5@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_ec82a8b6a2f318": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2616f-9716-7070-980e-8d8a08dbb125",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Shayki Abramczyk <shayki5@gmail.com>"
+    }
+  }
+}
