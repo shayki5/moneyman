@@ -1,0 +1,14 @@
+.github/workflows/scrape_2.yml
+  h_75d26f28339534 173-177
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c1f6ac2aaedc5d3966dc5be7531463a5b85b6af6",
+  "prompts": {},
+  "humans": {
+    "h_75d26f28339534": {
+      "author": "Shayki Abramczyk <shayki5@gmail.com>"
+    }
+  }
+}
